@@ -1,0 +1,1 @@
+Supplementary Figure S2. S. pombe window-length robustness analysis. (A) ROC-AUC on the held-out chromosome 3 partition and the expanded external set for 800-, 1600-, 2000- and 2400-bp windows. (B) Expanded external-set ROC-AUC with bootstrap 95% confidence intervals.

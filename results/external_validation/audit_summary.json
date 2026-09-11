@@ -1,0 +1,79 @@
+{
+  "input_prediction_files": [
+    "external_validation_results_species_aware/predictions_external_species_aware.csv",
+    "external_validation_three_species_results/predictions_external_species_aware.csv"
+  ],
+  "internal_data_root": "data/internal_benchmark_near_only",
+  "internal_splits_checked": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "overlap_rules": [
+    "same-species genomic window intersection on normalized reference sequence IDs",
+    "exact forward or reverse-complement sequence match",
+    "canonical 15-mer containment >= 0.80 using every offset"
+  ],
+  "counts": [
+    {
+      "source": "S_cerevisiae",
+      "display_name": "S. cerevisiae",
+      "n_original": 771,
+      "n_removed": 336,
+      "n_retained": 435,
+      "n_positive": 122,
+      "n_negative": 313,
+      "roc_auc": 0.8079531765568533,
+      "roc_auc_ci95_low": 0.7576975200335202,
+      "roc_auc_ci95_high": 0.8532842533912951
+    },
+    {
+      "source": "S_pombe",
+      "display_name": "S. pombe",
+      "n_original": 96,
+      "n_removed": 19,
+      "n_retained": 77,
+      "n_positive": 36,
+      "n_negative": 41,
+      "roc_auc": 0.4884823848238482,
+      "roc_auc_ci95_low": 0.35532689701897024,
+      "roc_auc_ci95_high": 0.622289972899729
+    },
+    {
+      "source": "C_glabrata",
+      "display_name": "C. glabrata",
+      "n_original": 550,
+      "n_removed": 319,
+      "n_retained": 231,
+      "n_positive": 10,
+      "n_negative": 221,
+      "roc_auc": 0.8339366515837103,
+      "roc_auc_ci95_low": 0.7194570135746606,
+      "roc_auc_ci95_high": 0.9230825791855204
+    },
+    {
+      "source": "P_pastoris",
+      "display_name": "P. pastoris",
+      "n_original": 622,
+      "n_removed": 363,
+      "n_retained": 259,
+      "n_positive": 6,
+      "n_negative": 253,
+      "roc_auc": 0.902832674571805,
+      "roc_auc_ci95_low": 0.7717061923583662,
+      "roc_auc_ci95_high": 0.9960474308300395
+    },
+    {
+      "source": "K_lactis",
+      "display_name": "K. lactis",
+      "n_original": 296,
+      "n_removed": 167,
+      "n_retained": 129,
+      "n_positive": 3,
+      "n_negative": 126,
+      "roc_auc": 0.5952380952380952,
+      "roc_auc_ci95_low": 0.41534391534391535,
+      "roc_auc_ci95_high": 0.7936507936507936
+    }
+  ]
+}

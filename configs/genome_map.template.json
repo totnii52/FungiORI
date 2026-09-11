@@ -1,0 +1,7 @@
+{
+  "GR00070001": "/absolute/path/to/GR00070001_reference_genome.fa",
+  "GR00070002": "/absolute/path/to/GR00070002_reference_genome.fa",
+  "GR00070003": "/absolute/path/to/GR00070003_reference_genome.fa",
+  "GR00070004": "/absolute/path/to/GR00070004_reference_genome.fa",
+  "GR00070005": "/absolute/path/to/GR00070005_reference_genome.fa"
+}

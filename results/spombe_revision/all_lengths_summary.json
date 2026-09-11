@@ -1,0 +1,265 @@
+{
+  "800": {
+    "gc_bin_width": 0.01,
+    "splits": {
+      "dev": {
+        "chromosome": [
+          "NC_003423.3"
+        ],
+        "positive_n": 126,
+        "negative_n": 126,
+        "positive_gc_mean": 0.2884523809523809,
+        "negative_gc_mean": 0.2892460317460318,
+        "absolute_mean_gc_difference": 0.0007936507936509019,
+        "gc_bin_counts_identical": true
+      },
+      "test": {
+        "chromosome": [
+          "NC_003421.2"
+        ],
+        "positive_n": 58,
+        "negative_n": 58,
+        "positive_gc_mean": 0.2965301724137931,
+        "negative_gc_mean": 0.2978663793103448,
+        "absolute_mean_gc_difference": 0.0013362068965517282,
+        "gc_bin_counts_identical": true
+      },
+      "train": {
+        "chromosome": [
+          "NC_003424.3"
+        ],
+        "positive_n": 146,
+        "negative_n": 146,
+        "positive_gc_mean": 0.29042808219178085,
+        "negative_gc_mean": 0.2908989726027397,
+        "absolute_mean_gc_difference": 0.0004708904109588796,
+        "gc_bin_counts_identical": true
+      }
+    },
+    "validation": {
+      "all_sequences_exact_length": true,
+      "all_sequences_acgt_only": false,
+      "duplicate_sequences": 5,
+      "cross_split_exact_overlaps": {
+        "train_vs_dev": 0,
+        "train_vs_test": 0,
+        "dev_vs_test": 0
+      },
+      "chromosomes_disjoint": true
+    },
+    "window_bp": 800,
+    "seed": 2026,
+    "original_positive_n": 348,
+    "unmatched_positive_n": 18,
+    "unmatched_positive_ids": [
+      "GR00070004_L800_pos_0251",
+      "GR00070004_L800_pos_0221",
+      "GR00070004_L800_pos_0052",
+      "GR00070004_L800_pos_0154",
+      "GR00070004_L800_pos_0003",
+      "GR00070004_L800_pos_0012",
+      "GR00070004_L800_pos_0084",
+      "GR00070004_L800_pos_0162",
+      "GR00070004_L800_pos_0134",
+      "GR00070004_L800_pos_0125",
+      "GR00070004_L800_pos_0031",
+      "GR00070004_L800_pos_0092",
+      "GR00070004_L800_pos_0147",
+      "GR00070004_L800_pos_0016",
+      "GR00070004_L800_pos_0112",
+      "GR00070004_L800_pos_0024",
+      "GR00070004_L800_pos_0121",
+      "GR00070004_L800_pos_0029"
+    ],
+    "split_definition": {
+      "NC_003424.3": "train",
+      "NC_003423.3": "dev",
+      "NC_003421.2": "test"
+    },
+    "negative_exclusion_flank_bp": 2400,
+    "negative_sampling": "same chromosome and exact 1%-wide GC bin as its paired positive"
+  },
+  "1600": {
+    "gc_bin_width": 0.01,
+    "splits": {
+      "dev": {
+        "chromosome": [
+          "NC_003423.3"
+        ],
+        "positive_n": 128,
+        "negative_n": 128,
+        "positive_gc_mean": 0.3043115234375,
+        "negative_gc_mean": 0.3050830078125,
+        "absolute_mean_gc_difference": 0.0007714843749999645,
+        "gc_bin_counts_identical": true
+      },
+      "test": {
+        "chromosome": [
+          "NC_003421.2"
+        ],
+        "positive_n": 58,
+        "negative_n": 58,
+        "positive_gc_mean": 0.30924568965517235,
+        "negative_gc_mean": 0.3098060344827586,
+        "absolute_mean_gc_difference": 0.0005603448275862677,
+        "gc_bin_counts_identical": true
+      },
+      "train": {
+        "chromosome": [
+          "NC_003424.3"
+        ],
+        "positive_n": 162,
+        "negative_n": 162,
+        "positive_gc_mean": 0.30648533950617285,
+        "negative_gc_mean": 0.30661265432098767,
+        "absolute_mean_gc_difference": 0.0001273148148148162,
+        "gc_bin_counts_identical": true
+      }
+    },
+    "validation": {
+      "all_sequences_exact_length": true,
+      "all_sequences_acgt_only": false,
+      "duplicate_sequences": 5,
+      "cross_split_exact_overlaps": {
+        "train_vs_dev": 0,
+        "train_vs_test": 0,
+        "dev_vs_test": 0
+      },
+      "chromosomes_disjoint": true
+    },
+    "window_bp": 1600,
+    "seed": 2026,
+    "original_positive_n": 348,
+    "unmatched_positive_n": 0,
+    "unmatched_positive_ids": [],
+    "split_definition": {
+      "NC_003424.3": "train",
+      "NC_003423.3": "dev",
+      "NC_003421.2": "test"
+    },
+    "negative_exclusion_flank_bp": 2400,
+    "negative_sampling": "same chromosome and exact 1%-wide GC bin as its paired positive"
+  },
+  "2000": {
+    "gc_bin_width": 0.01,
+    "splits": {
+      "dev": {
+        "chromosome": [
+          "NC_003423.3"
+        ],
+        "positive_n": 128,
+        "negative_n": 128,
+        "positive_gc_mean": 0.3127109375,
+        "negative_gc_mean": 0.31364453124999997,
+        "absolute_mean_gc_difference": 0.0009335937499999614,
+        "gc_bin_counts_identical": true
+      },
+      "test": {
+        "chromosome": [
+          "NC_003421.2"
+        ],
+        "positive_n": 58,
+        "negative_n": 58,
+        "positive_gc_mean": 0.31552586206896555,
+        "negative_gc_mean": 0.31637931034482764,
+        "absolute_mean_gc_difference": 0.0008534482758620898,
+        "gc_bin_counts_identical": true
+      },
+      "train": {
+        "chromosome": [
+          "NC_003424.3"
+        ],
+        "positive_n": 162,
+        "negative_n": 162,
+        "positive_gc_mean": 0.3156913580246914,
+        "negative_gc_mean": 0.3160432098765432,
+        "absolute_mean_gc_difference": 0.00035185185185182544,
+        "gc_bin_counts_identical": true
+      }
+    },
+    "validation": {
+      "all_sequences_exact_length": true,
+      "all_sequences_acgt_only": false,
+      "duplicate_sequences": 5,
+      "cross_split_exact_overlaps": {
+        "train_vs_dev": 0,
+        "train_vs_test": 0,
+        "dev_vs_test": 0
+      },
+      "chromosomes_disjoint": true
+    },
+    "window_bp": 2000,
+    "seed": 2026,
+    "original_positive_n": 348,
+    "unmatched_positive_n": 0,
+    "unmatched_positive_ids": [],
+    "split_definition": {
+      "NC_003424.3": "train",
+      "NC_003423.3": "dev",
+      "NC_003421.2": "test"
+    },
+    "negative_exclusion_flank_bp": 2400,
+    "negative_sampling": "same chromosome and exact 1%-wide GC bin as its paired positive"
+  },
+  "2400": {
+    "gc_bin_width": 0.01,
+    "splits": {
+      "dev": {
+        "chromosome": [
+          "NC_003423.3"
+        ],
+        "positive_n": 128,
+        "negative_n": 128,
+        "positive_gc_mean": 0.3189778645833333,
+        "negative_gc_mean": 0.31923502604166665,
+        "absolute_mean_gc_difference": 0.0002571614583333215,
+        "gc_bin_counts_identical": true
+      },
+      "test": {
+        "chromosome": [
+          "NC_003421.2"
+        ],
+        "positive_n": 58,
+        "negative_n": 58,
+        "positive_gc_mean": 0.3216163793103448,
+        "negative_gc_mean": 0.3217385057471265,
+        "absolute_mean_gc_difference": 0.00012212643678166657,
+        "gc_bin_counts_identical": true
+      },
+      "train": {
+        "chromosome": [
+          "NC_003424.3"
+        ],
+        "positive_n": 162,
+        "negative_n": 162,
+        "positive_gc_mean": 0.32377057613168725,
+        "negative_gc_mean": 0.3243801440329218,
+        "absolute_mean_gc_difference": 0.0006095679012345645,
+        "gc_bin_counts_identical": true
+      }
+    },
+    "validation": {
+      "all_sequences_exact_length": true,
+      "all_sequences_acgt_only": false,
+      "duplicate_sequences": 5,
+      "cross_split_exact_overlaps": {
+        "train_vs_dev": 0,
+        "train_vs_test": 0,
+        "dev_vs_test": 0
+      },
+      "chromosomes_disjoint": true
+    },
+    "window_bp": 2400,
+    "seed": 2026,
+    "original_positive_n": 348,
+    "unmatched_positive_n": 0,
+    "unmatched_positive_ids": [],
+    "split_definition": {
+      "NC_003424.3": "train",
+      "NC_003423.3": "dev",
+      "NC_003421.2": "test"
+    },
+    "negative_exclusion_flank_bp": 2400,
+    "negative_sampling": "same chromosome and exact 1%-wide GC bin as its paired positive"
+  }
+}

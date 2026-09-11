@@ -1,0 +1,1 @@
+Supplementary Figure S3. Internal species-level performance of the final GF-RC-LightConv checkpoint using seed 42. (A) Receiver operating characteristic curves and (B) precision-recall curves on the randomly stratified internal test partition. (C) Species-level metrics at the validation-selected global threshold of 0.800. (D) Training history for the final checkpoint.

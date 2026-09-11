@@ -1,0 +1,5 @@
+"window_bp","internal_chr3_auc","external_auc","external_auc_ci_low","external_auc_ci_high","external_average_precision","external_n","external_positive_n","token_truncated_fraction","source"
+800,0.633472,0.571054,0.494537,0.645144,0.574643,214,107,0.0,"GPU5 run reported by user"
+1600,0.489893,0.531356,0.457413,0.608788,0.519299,214,107,0.0,"GPU5 run reported by user"
+2000,0.513080,0.544414,0.465837,0.618367,0.538661,214,107,0.0,"GPU5 run reported by user"
+2400,0.570155,0.574897,0.496975,0.648148,0.562504,214,107,0.0,"GPU5 run reported by user"

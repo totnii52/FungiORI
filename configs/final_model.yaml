@@ -1,0 +1,39 @@
+model:
+  configuration: joint_species_head_gatedfusion_rc_lightconv
+  model_name_or_path: zhihan1996/DNABERT-2-117M
+  pooling: attention
+  local_module: rc_lightconv
+  fusion: species_conditioned_gated_fusion
+  gate_type: vector
+  head_type: species_head
+  max_token_length: 320
+
+species_windows_bp:
+  GR00070001: 1000
+  GR00070002: 1000
+  GR00070003: 200
+  GR00070004: 800
+  GR00070005: 400
+
+training:
+  seed: 42
+  epochs: 8
+  patience: 3
+  batch_size: 1
+  eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  dropout: 0.1
+  head_hidden_dim: 256
+  species_embedding_dim: 32
+  gate_hidden_dim: 256
+  fp16: true
+  gradient_checkpointing: true
+
+checkpoint_provenance:
+  filename: best_model.pt
+  size_bytes: 479723092
+  sha256: 739b5c6b6373b0dcec3840b6e8101461eaf0e65a0189b0091b6102799228b5b6
+  included_in_git: false

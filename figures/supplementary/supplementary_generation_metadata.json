@@ -1,0 +1,10 @@
+{
+  "source_checkpoint": "best_model.pt",
+  "source_checkpoint_sha256": "739b5c6b6373b0dcec3840b6e8101461eaf0e65a0189b0091b6102799228b5b6",
+  "configuration": "joint_species_head_gatedfusion_rc_lightconv",
+  "seed": 42,
+  "global_threshold": 0.7999999999999999,
+  "bootstrap_resamples": 3000,
+  "bootstrap_seed": 20260911,
+  "benchmark_root": "data/internal_benchmark_near_only"
+}

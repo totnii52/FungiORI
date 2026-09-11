@@ -1,0 +1,21 @@
+{
+  "coordinate_convention": "0-based, half-open (BED)",
+  "bed_and_tab_coordinates_identical": true,
+  "archive_bed_track_line": "track name=\"sp_ori\" description=\"Data from OriDB: All available replication origins in S. pombe\" db=sacCer1",
+  "bed_track_db_label_is_incorrect": true,
+  "assembly_interpretation": "S. pombe ASM294v2 chromosomes 1-3",
+  "assembly_lengths_all_match": true,
+  "internal_known_windows": 348,
+  "internal_sequence_matches_by_shift": {
+    "-1": 0,
+    "0": 348,
+    "1": 0
+  },
+  "external_spombe_rows": 96,
+  "external_reference_sequence_matches": 96,
+  "external_window_lengths_correct": 96,
+  "positive_rows": 48,
+  "positive_centers_correct": 48,
+  "confirmed_annotations_in_archive": 48,
+  "all_annotations_in_archive": 741
+}

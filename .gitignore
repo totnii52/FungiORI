@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local datasets, checkpoints, and experiment outputs
+data/internal_benchmark_near_only/
+data/raw/
+outputs*/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+wandb/
+
+# Generated scratch outputs
+figures/reproduced/
+ci_artifacts/

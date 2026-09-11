@@ -1,0 +1,15 @@
+{
+  "model_configuration": "joint_species_head_gatedfusion_rc_lightconv",
+  "checkpoint_filename": "best_model.pt",
+  "checkpoint_sha256": "739b5c6b6373b0dcec3840b6e8101461eaf0e65a0189b0091b6102799228b5b6",
+  "source_validation_predictions": "results/predictions_val.csv",
+  "source_test_predictions": "results/predictions_test.csv",
+  "seed": 42,
+  "global_threshold": 0.7999999999999999,
+  "species_threshold_selection": "maximum validation MCC",
+  "threshold_grid": {
+    "minimum": 0.05,
+    "maximum": 0.95,
+    "step": 0.005
+  }
+}

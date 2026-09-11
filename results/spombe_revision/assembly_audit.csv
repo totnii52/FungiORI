@@ -1,0 +1,4 @@
+external_chrom,internal_accession,fasta_header,observed_length,expected_ASM294v2_length,length_matches,sha256
+chr1,NC_003424.3,chromosome1 length=5579133,5579133,5579133,True,cdfcd06ba9cce85838d0e22dfe0fa33dba5bc2e4e07d1974e8b29643a34f5572
+chr2,NC_003423.3,chromosome2 length=4539804,4539804,4539804,True,7bd7223dad8e20998c15825e2eb336b26915fafccd1dcb03274c12366ce8fb58
+chr3,NC_003421.2,chromosome3 length=2452883,2452883,2452883,True,82e0d0f3f9d8b71d75f8693f3a01849b85f8dc9bbaf57bdb08d35d082908aaf3
