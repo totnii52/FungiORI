@@ -69,6 +69,7 @@ def main():
         partitions = defaultdict(list)
         groups = defaultdict(list)
         intervals = defaultdict(list)
+        sequence_splits = defaultdict(set)
         for original, chrom, y, row in rows:
             part = assign[chrom]
             pair = row["sample_id"]
@@ -76,6 +77,9 @@ def main():
                 raise ValueError("Missing source ID")
             groups[pair].append((original, part, y))
             intervals[chrom].append((int(row["start"]), int(row["end"]), part))
+            sequence = row["sequence"].upper()
+            reverse = sequence.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+            sequence_splits[min(sequence, reverse)].add(part)
             partitions[part].append(row)
             manifest.append(dict(species=species, origin_id=pair, label=y, chromosome=chrom,
                                  start=row["start"], end=row["end"], window_bp=length,
@@ -90,13 +94,16 @@ def main():
                 active = [(e,s) for e,s in active if e>start]
                 overlaps += sum(s!=part for e,s in active)
                 active.append((end,part))
-        if crossed or overlaps:
+        shared = sum(len({part for _, _, part in windows}) > 1 for windows in intervals.values())
+        identical = sum(len(parts) > 1 for parts in sequence_splits.values())
+        if crossed or overlaps or shared:
             raise ValueError(f"Cross-partition dependencies in {species}")
         audits.append(dict(species=species, windows=len(rows), complete_groups=len(complete),
                            singleton_groups=sum(len(g)==1 for g in groups.values()),
                            original_cross_split_pairs=sum(len({r[0] for r in g})>1 for g in complete),
                            cross_split_origin_groups=crossed, cross_split_overlapping_window_pairs=overlaps,
-                           shared_chromosomes=0))
+                           shared_chromosomes=shared,
+                           cross_split_exact_or_rc_sequences=identical))
         for chrom in sorted(counts):
             summary.append(dict(species=species, chromosome=chrom, split=assign[chrom],
                                 positive=counts[chrom][1], negative=counts[chrom][0]))
@@ -107,4 +114,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

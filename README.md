@@ -90,6 +90,10 @@ The training launcher records the seed and complete architecture in the output d
 
 ## Data, code, and citation
 
+The [chromosome-held-out experiment](results/chromosome_holdout/README.md) provides
+the split manifest, dependency checks, training and evaluation instructions, and
+per-species results for Supplementary Figure S6 and Table S9.
+
 - ORI annotations were obtained from DeOri 10.0 and OriDB; reference genomes are identified in [the data availability document](docs/data_availability.md).
 - The checkpoint and full sequence-level reproducibility package should be deposited in a DOI-minting repository (for example, Zenodo) before journal publication. Do not cite a placeholder DOI.
 - Citation metadata are provided in [`CITATION.cff`](CITATION.cff).
