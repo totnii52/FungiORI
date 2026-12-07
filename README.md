@@ -14,7 +14,7 @@ The repository contains the analysis code, final configuration, compact figure-s
 
 The manuscript-level audit identified two important constraints:
 
-- The reported final model is a **single seed-42 run**. The internal held-out test results are AUC 0.8621, AUPRC 0.8779, and MCC 0.6123; they must not be presented as multi-seed means.
+- The originally submitted final model is a **single seed-42 run**. The internal held-out test results are AUC 0.8621, AUPRC 0.8779, and MCC 0.6123; they must not be presented as multi-seed means.
 - External validation sample sizes are small for several species. External and randomly stratified internal results must remain clearly separated.
 
 ## Final model
@@ -93,6 +93,8 @@ The training launcher records the seed and complete architecture in the output d
 The [chromosome-held-out experiment](results/chromosome_holdout/README.md) provides
 the split manifest, dependency checks, training and evaluation instructions, and
 per-species results for Supplementary Figure S6 and Table S9.
+
+The [five-seed method comparison](experiments/method_comparison/README.md) includes the original-partition manifest, validation and test predictions, overlap audits and paired external evaluations for [Supplementary Figure S7](figures/S7) and Tables S10–S11.
 
 - ORI annotations were obtained from DeOri 10.0 and OriDB; reference genomes are identified in [the data availability document](docs/data_availability.md).
 - The checkpoint and full sequence-level reproducibility package should be deposited in a DOI-minting repository (for example, Zenodo) before journal publication. Do not cite a placeholder DOI.

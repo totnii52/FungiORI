@@ -429,6 +429,15 @@ class ResidualMLPBlock(nn.Module):
         return self.out(h).squeeze(-1)
 
 
+class SharedLinearHead(nn.Module):
+    def __init__(self, hidden_size):
+        super().__init__()
+        self.classifier = nn.Linear(hidden_size, 1)
+
+    def forward(self, pooled, species_ids=None):
+        return self.classifier(pooled).squeeze(-1)
+
+
 class SharedResidualMLPHead(nn.Module):
     def __init__(self, hidden_size, hidden_dim=256, dropout=0.1):
         super().__init__()
@@ -535,7 +544,9 @@ class DNABERT2JointSpeciesAwareClassifier(nn.Module):
         else:
             raise ValueError(f"Unknown pooling: {pooling}")
 
-        if head_type == "shared_residual_mlp":
+        if head_type == "shared_linear":
+            self.head = SharedLinearHead(hidden_size)
+        elif head_type == "shared_residual_mlp":
             self.head = SharedResidualMLPHead(hidden_size, head_hidden_dim, dropout)
         elif head_type == "species_embedding":
             self.head = SpeciesEmbeddingHead(
@@ -721,6 +732,7 @@ def main():
     parser.add_argument("--token_module", default="none", choices=["none", "lightconv", "multiscale_cnn", "dilated_tcn", "rc_lightconv"])
     parser.add_argument("--pooling", default="attention", choices=["attention", "mean"])
     parser.add_argument("--head_type", required=True, choices=[
+        "shared_linear",
         "shared_residual_mlp",
         "species_embedding",
         "species_bias",
