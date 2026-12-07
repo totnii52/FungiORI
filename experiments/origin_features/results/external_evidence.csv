@@ -1,0 +1,14 @@
+﻿model_species,source,label,annotation_status,evidence,n
+GR00070001,P_pastoris,0,,matched_near_negative,252
+GR00070001,P_pastoris,0,,matched_random_negative,1
+GR00070001,P_pastoris,1,,ARSseq_core,5
+GR00070001,P_pastoris,1,,manually_confirmed,1
+GR00070002,S_cerevisiae,0,,,313
+GR00070002,S_cerevisiae,1,Confirmed,,122
+GR00070003,C_glabrata,0,,matched_near_negative,220
+GR00070003,C_glabrata,0,,matched_random_negative,1
+GR00070003,C_glabrata,1,,ARS_capture,10
+GR00070004,S_pombe,0,,,41
+GR00070004,S_pombe,1,Confirmed,,36
+GR00070005,K_lactis,0,,matched_near_negative,126
+GR00070005,K_lactis,1,,ACS_centered,3

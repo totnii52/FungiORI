@@ -96,6 +96,8 @@ per-species results for Supplementary Figure S6 and Table S9.
 
 The [five-seed method comparison](experiments/method_comparison/README.md) includes the original-partition manifest, validation and test predictions, overlap audits and paired external evaluations for [Supplementary Figure S7](figures/S7) and Tables S10–S11.
 
+The [origin-label and sequence-feature analysis](experiments/origin_features/README.md) includes per-locus provenance checks, feature-model test scores, paired classifier predictions and the source tables for [Supplementary Figure S8](figures/S8) and Tables S12–S13. The [architecture validation results](results/figure_source_tables/architecture_validation_by_run.csv) provide the per-species pooling records and pooled joint-run metrics for the validation columns in Table S4.
+
 - ORI annotations were obtained from DeOri 10.0 and OriDB; reference genomes are identified in [the data availability document](docs/data_availability.md).
 - The checkpoint and full sequence-level reproducibility package should be deposited in a DOI-minting repository (for example, Zenodo) before journal publication. Do not cite a placeholder DOI.
 - Citation metadata are provided in [`CITATION.cff`](CITATION.cff).

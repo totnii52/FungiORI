@@ -1,0 +1,6 @@
+﻿species,organism,assay_collection,pubmed,genome,raw_n,positive_n,negative_n,exact_bed_matches,matched_pairs,median_abs_gc_gap,max_abs_gc_gap,gc_gap_over_008,raw_exact_duplicate_rows,sequence_label_duplicate_rows,raw_overlap_neg_n
+GR00070001,Pichia pastoris,ARS-seq,24603708,GCF_000027005.1,311,300,300,300,297,0.021999999999999964,0.126,1,4,0,0
+GR00070002,Saccharomyces cerevisiae,ARS-seq,23241746,SGD/sacCer1,366,350,350,350,347,0.03500000000000003,0.07999999999999996,0,0,0,1
+GR00070003,Candida glabrata,ARS-seq,26329162,GCF_000002545.3,275,262,262,262,260,0.040000000000000036,0.15,11,0,0,0
+GR00070004,Schizosaccharomyces pombe,2D gel electrophoresis; Microarray hybridisation; ChIP-chip; BrdU incorporation,14566325; 17053780; 17304213,GCF_000002945.1,348,337,337,337,334,0.05562500000000001,0.15,3,3,0,44
+GR00070005,Kluyveromyces lactis,Construction of K. lactis genomic libraries; 2D gel electrophoresis,20485513,GCF_000002515.2,148,148,148,148,148,0.04250000000000001,0.07999999999999996,0,0,0,2
