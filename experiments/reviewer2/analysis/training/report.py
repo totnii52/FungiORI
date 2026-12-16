@@ -1,6 +1,6 @@
 """Recompute the original-test ablations and the chromosome sensitivity comparison from stored scores."""
 from pathlib import Path
-import argparse,json
+import argparse,json,sys
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, matthews_corrcoef, recall_score
@@ -45,6 +45,36 @@ def attach(frame,ref):
     if 'sample_id' in frame:assert frame.sample_id.equals(ref.sample_id)
     frame['sample_id']=ref.sample_id
     return frame
+def sensitivity_intervals(data):
+    """Paired whole-locus draws within species on the same 641 test windows."""
+    sys.path.insert(0,str(HERE.parent/'benchmark'))
+    from matched_benchmark import groups,metrics
+    rng=np.random.default_rng(20261216)
+    sets=[];weights=[];counts=[]
+    for sid in SPECIES:
+        d=data[data.species==sid].reset_index(drop=True)
+        group=groups(d.rename(columns={'sample_id':'origin_id'}))
+        n=int(group.max()+1)
+        block=rng.multinomial(n,np.repeat(1/n,n),size=2000)
+        wt=np.vstack([np.ones(len(d)),block[:,group]])
+        sets.append(d);weights.append(wt);counts.append(n)
+    sets.insert(0,pd.concat(sets));weights.insert(0,np.hstack(weights));counts.insert(0,sum(counts))
+    records=[]
+    for d,w,n,sp in zip(sets,weights,counts,['Pooled',*SPECIES.values()]):
+        y=d.y_true.to_numpy()
+        def evaluate(model):
+            p=d['y_prob_'+model].to_numpy()
+            pred=d['y_pred_'+model].to_numpy()
+            auc,ap=metrics(y,p,w)
+            recall=(w*(y*pred)).sum(1)/(w*y).sum(1)
+            return np.array([auc,ap,recall])
+        differences=evaluate('refit')-evaluate('frozen')
+        record=dict(species=sp,windows=len(d),loci=n)
+        for metric,samples in zip(['auc','ap','recall'],differences):
+            record[metric+'_change']=samples[0]
+            record[metric+'_lo'],record[metric+'_hi']=np.quantile(samples[1:],[.025,.975])
+        records.append(record)
+    return pd.DataFrame(records)
 def run(a):
     base=a.repo/'experiments/method_comparison'
     ch=a.repo/'results/chromosome_holdout'
@@ -135,14 +165,18 @@ def run(a):
     for d,name,metadata,src in [(frozen,'Original 677',frozen_meta,'S9'),(f,'Frozen 641',frozen_meta,'S9'),
                                 (t,'Refit 641',m,'new')]:
         sens+=get_rows(d,name,42,metadata['best_epoch'],metadata['val']['auc'],src)
-    sens=pd.DataFrame(sens).sort_values('species',kind='stable')
+    rank={s:i for i,s in enumerate(['Pooled',*SPECIES.values()])}
+    sens=pd.DataFrame(sens).sort_values('species',key=lambda sp:sp.map(rank),kind='stable')
     old=pd.read_csv(earlier/'frozen_chromosome_model_overlap_sensitivity.csv')
     for item in old.itertuples():
         frow=sens[(sens.species==SPECIES[item.species])&(sens.model=='Frozen 641')].iloc[0]
         assert item.c1_clean_n==frow.n and np.isclose(item.c1_clean_auc,frow.auc)
     write(sens,'S15d_sensitivity')
-    write(t[keys+['y_prob','y_pred','threshold']].merge(f[keys+['y_prob','y_pred','threshold']],
-          on=keys,validate='one_to_one',suffixes=('_refit','_frozen')),'sensitivity_predictions')
+    pairs=t[keys+['y_prob','y_pred','threshold']].merge(f[keys+['y_prob','y_pred','threshold']],
+          on=keys,validate='one_to_one',suffixes=('_refit','_frozen'))
+    write(pairs,'sensitivity_predictions')
+    intervals=sensitivity_intervals(pairs.merge(f[keys+['chromosome','start','end']],on=keys,validate='one_to_one'))
+    write(intervals,'S15e_exclusion_differences')
     print(sens[sens.species=='Pooled'].round(4).to_string(index=False))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

@@ -50,38 +50,42 @@ def plot(src,out):
                loc='lower center',bbox_to_anchor=(.5,1),frameon=False,ncol=2)
     save(fig,out,'S9a')
     paired=pd.read_csv(src/'paired_seeds.csv')
-    fig,ax=plt.subplots(figsize=(6.1,3.95),layout='constrained')
-    horizontal(ax,ORDER)
-    ax.axvline(0,ls='--',lw=1,color=GREY,zorder=1)
-    for key,color,offset,txt in [('global - shared',BLUE,-.19,'Species heads − shared head'),
-                                ('full - fixed',ORANGE,.19,'Learned − fixed fusion')]:
+    fig,axes=plt.subplots(1,2,figsize=(7.65,3.95),layout='constrained')
+    for ax,key,color,txt in [(axes[0],'global - shared',BLUE,'Species heads − shared head'),
+                             (axes[1],'full - fixed',ORANGE,'Learned − fixed fusion')]:
+        horizontal(ax,ORDER)
+        if ax is axes[1]:ax.tick_params(labelleft=False)
+        ax.set_title(txt,color=color,fontsize=10.5,pad=9,fontweight='bold')
+        ax.axvline(0,ls='--',lw=1,color=GREY,zorder=1)
         for i,sp in enumerate(ORDER):
             g=paired[(paired.species==sp)&(paired.contrast==key)].sort_values('seed')
             assert len(g)==5
-            ax.scatter(g.auc,i+offset+np.linspace(-.115,.115,5),s=16,facecolors='none',edgecolors=color,alpha=.78,zorder=2)
-            ax.plot(g.auc.mean(),i+offset,'D',ms=5.8,color=color,markeredgewidth=.5,markeredgecolor='white',
-                    label=txt if i==0 else None,zorder=4)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v,_:'0' if abs(v)<1e-8 else f'{v:+.2f}'.replace('-','−')))
-    ax.set_xlabel('Paired change in test ROC-AUC')
-    ax.legend(loc='lower center',bbox_to_anchor=(.46,1),ncol=2,frameon=False,columnspacing=1.2,handletextpad=.2,fontsize=9.5)
+            ax.scatter(g.auc,i+np.linspace(-.23,.23,5),s=20,facecolors='none',edgecolors=color,alpha=.85,zorder=2)
+            ax.plot(g.auc.mean(),i,'D',ms=6.5,color=color,markeredgewidth=.5,markeredgecolor='white',zorder=4)
+        ax.set_xticks([-.45,-.30,-.15,0] if ax is axes[0] else [-.03,0,.03,.06])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v,_:'0' if abs(v)<1e-8 else f'{v:+.2f}'.replace('-','−')))
+        ax.tick_params(axis='x',labelsize=9)
+    fig.supxlabel('Paired change in test ROC-AUC',fontsize=10.5)
     save(fig,out,'S9b')
-    z=pd.read_csv(src/'S15d_sensitivity.csv')
-    assert len(z)==18
+    sensitivity(src,out)
+def sensitivity(src,out):
+    z=pd.read_csv(src/'S15e_exclusion_differences.csv')
+    assert len(z)==6
     fig,ax=plt.subplots(figsize=(6.1,3.85),layout='constrained')
     horizontal(ax,ORDER)
     tick=[]
+    ax.axvline(0,ls='--',lw=1,color=GREY,zorder=1)
     for i,sp in enumerate(ORDER):
-        rr=z[z.species==sp].set_index('model').loc[['Frozen 641','Refit 641']]
-        assert rr.n.nunique()==1 and rr.positive.nunique()==1
-        tick.append(str(rr.n.iloc[0]))
-        ax.plot(rr.auc,[i-.075,i+.075],lw=1.45,c=GREY,zorder=1)
-        for j,(color,sym,lab) in enumerate([(BLUE,'o','Original fit'),(TEAL,'D','Exclusion refit')]):
-            ax.plot(rr.auc.iloc[j],i-.075+.15*j,marker=sym,markersize=6,color=color,
-                    markeredgecolor='white',markeredgewidth=.6,zorder=3,label=lab if i==0 else None)
-    ax.set_xlabel('Chromosome-test ROC-AUC on retained windows')
+        rr=z[z.species==sp].iloc[0]
+        tick.append(str(rr.windows))
+        x=rr.auc_change
+        ax.errorbar(x,i,xerr=[[x-rr.auc_lo],[rr.auc_hi-x]],lw=1.6,capsize=3,fmt='D' if i==0 else 'o',
+                    markersize=6,color=BLUE if i==0 else TEAL,zorder=3)
+    ax.set_xlabel('Δ ROC-AUC (exclusion refit minus original fit)')
+    ax.set_xlim(-.08,.114)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6))
-    ax.margins(x=.09)
-    ax.legend(loc='lower center',bbox_to_anchor=(.49,1),ncol=2,frameon=False,handletextpad=.3)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v,_:'0' if abs(v)<1e-8 else f'{v:+.2f}'.replace('-','−')))
+    ax.set_title('Matched chromosome-test windows, 95% locus-bootstrap intervals',fontsize=10,pad=10)
     ax.text(1.035,1.018,'n',transform=ax.transAxes,ha='center',va='bottom',fontweight='bold')
     for i,n in enumerate(tick):ax.text(1.035,i,n,transform=ax.get_yaxis_transform(),ha='center',va='center')
     save(fig,out,'S9d')
