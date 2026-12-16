@@ -90,6 +90,8 @@ The training launcher records the seed and complete architecture in the output d
 
 ## Data, code, and citation
 
+The [additional comparison and robustness analyses](experiments/reviewer2/README.md) include partition, annotation and tokenization audits, distribution shifts, matched architecture training, chromosome-held-out SVM comparisons, and precision–recall analyses. The revised figure sequence combines the two earlier origin-feature panels with S7, so the new S8–S10 panels have their own directory. The original paths below remain available for earlier versions.
+
 The [chromosome-held-out experiment](results/chromosome_holdout/README.md) provides
 the split manifest, dependency checks, training and evaluation instructions, and
 per-species results for Supplementary Figure S6 and Table S9.

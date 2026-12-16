@@ -1,0 +1,11 @@
+design,species,test_n,cross_partition_pairs,separated_matched_pairs,overlapping_pairs,train_test_pairs,train_dev_pairs,dev_test_pairs,test_with_overlap_n,exact_or_RC_groups
+Original stratified,P. pastoris,120,82800,136,6,4,1,1,5,0
+Chromosome holdout,P. pastoris,124,98768,0,0,0,0,0,0,0
+Original stratified,S. cerevisiae,141,113049,167,1,0,1,0,0,0
+Chromosome holdout,S. cerevisiae,139,113187,0,0,0,0,0,0,0
+Original stratified,C. glabrata,106,63340,122,0,0,0,0,0,0
+Chromosome holdout,C. glabrata,105,63393,0,0,0,0,0,0,0
+Original stratified,S. pombe,136,104725,160,1,1,0,0,1,0
+Chromosome holdout,S. pombe,243,140667,0,0,0,0,0,0,0
+Original stratified,K. lactis,60,20163,70,1,1,0,0,1,0
+Chromosome holdout,K. lactis,66,20484,0,0,0,0,0,0,0

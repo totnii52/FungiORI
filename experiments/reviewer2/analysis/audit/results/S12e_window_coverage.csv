@@ -1,0 +1,6 @@
+species,window_bp,source_records,source_median_bp,retained_positive_n,exact_bed_match_n,centered_n,midpoint_included_n,source_longer_n,source_longer_pct,median_covered_pct,full_coverage_n
+P. pastoris,1000,311,923.0,300,300,300,300,134,44.66667,100.0,166
+S. cerevisiae,1000,366,1000.5,350,350,348,350,174,49.71429,100.0,176
+C. glabrata,200,275,215.0,262,262,262,262,156,59.54198,93.67733,106
+S. pombe,800,348,1884.0,337,337,337,337,318,94.36202,42.4854,19
+K. lactis,400,148,450.0,148,148,148,148,126,85.13514,88.88889,22

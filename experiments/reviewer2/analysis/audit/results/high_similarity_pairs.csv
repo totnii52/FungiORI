@@ -1,0 +1,2 @@
+design,species,first,first_label,first_set,second,second_label,second_set,overlap_bp,edit_similarity_pct
+Original stratified,S. cerevisiae,GR00070002_pos_102,1,train,GR00070002_pos_338,1,dev,0,80.6

@@ -1,0 +1,11 @@
+design,species,median_best_pct,p95_best_pct,max_similarity_pct,test_ge80_n,cross_pairs_ge80_n,cross_pairs_ge90_n,test_same_chr_neighbor_n,test_gap_le_1L_n,median_gap_bp,max_cross_pair_pct
+Original stratified,P. pastoris,50.1,53.305,55.2,0,0,0,120,10,2536.5,55.2
+Chromosome holdout,P. pastoris,50.0,52.34,62.2,0,0,0,0,0,,62.2
+Original stratified,S. cerevisiae,50.4,55.8,77.8,0,1,0,141,1,2558.0,80.6
+Chromosome holdout,S. cerevisiae,50.5,55.55,77.8,0,0,0,0,0,,77.8
+Original stratified,C. glabrata,53.5,55.0,69.5,0,0,0,106,2,515.5,69.5
+Chromosome holdout,C. glabrata,53.0,55.5,69.5,0,0,0,0,0,,69.5
+Original stratified,S. pombe,52.125,53.9062,57.5,0,0,0,136,1,2166.0,57.5
+Chromosome holdout,S. pombe,52.0,53.375,56.875,0,0,0,0,0,,56.875
+Original stratified,K. lactis,51.875,53.0125,54.0,0,0,0,60,1,1137.5,56.0
+Chromosome holdout,K. lactis,51.75,53.1875,56.0,0,0,0,0,0,,56.0

@@ -1,0 +1,6 @@
+species,control_n,complete_pairs,same_chr_and_length_n,min_pair_gap_bp,median_pair_gap_bp,max_pair_gap_bp,overlap_positive_window_n,overlap_positive_plus_1L_n,overlap_full_source_n
+P. pastoris,300,297,297,1000,2514.0,3988,0,0,0
+S. cerevisiae,350,347,347,1021,2442.0,3998,0,0,1
+C. glabrata,262,260,260,200,464.5,798,0,0,0
+S. pombe,337,334,334,802,1989.5,3199,0,0,44
+K. lactis,148,148,148,408,1024.0,1598,0,0,2

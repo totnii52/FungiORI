@@ -1,0 +1,6 @@
+species,window_bp,n_windows,ref_exact_n,ref_mismatch_n,fwd_max_tokens,rc_max_tokens,token_limit,fwd_truncated_n,rc_truncated_n,either_truncated_n
+P. pastoris,1000,600,600,0,215,218,320,0,0,0
+S. cerevisiae,1000,700,700,0,215,215,320,0,0,0
+C. glabrata,200,524,524,0,48,48,320,0,0,0
+S. pombe,800,674,674,0,174,171,320,0,0,0
+K. lactis,400,296,296,0,90,92,320,0,0,0

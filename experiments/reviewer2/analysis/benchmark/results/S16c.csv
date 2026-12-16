@@ -1,0 +1,9 @@
+species,public_file,train_n,test_group,n,exact_central300,shared_50bp,no_50bp_match
+P. pastoris,Pp.fa,568,positive,62,0,50,12
+P. pastoris,Pp.fa,568,control,62,0,0,62
+S. cerevisiae,Scer.fa,811,positive,69,0,53,16
+S. cerevisiae,Scer.fa,811,control,70,0,4,66
+S. pombe,Sp.fa,689,positive,122,0,88,34
+S. pombe,Sp.fa,689,control,121,0,10,111
+K. lactis,Kl.fa,336,positive,33,0,32,1
+K. lactis,Kl.fa,336,control,33,0,5,28

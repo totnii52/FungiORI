@@ -1,0 +1,89 @@
+species,cohort,label,feature,n,mean,sd,q1,median,q3
+P. pastoris,Original test,ORI,GC (%),60,39.2783333333,2.3735185686,37.8,38.8,40.6
+P. pastoris,Original test,Control,GC (%),60,40.86,2.07038848397,39.675,41,42.5
+P. pastoris,Original test,ORI,GC-ACS cores/kb,60,1.58333333333,1.19733696978,1,1.5,2
+P. pastoris,Original test,Control,GC-ACS cores/kb,60,1.56666666667,1.3195616461,1,1.5,2
+P. pastoris,Original test,ORI,"Peak AT, 50 bp (%)",60,79.6333333333,5.18788244795,76,80,82.5
+P. pastoris,Original test,Control,"Peak AT, 50 bp (%)",60,74.5666666667,3.14813190055,72,74,76
+P. pastoris,Chromosome test,ORI,GC (%),62,39.1967741935,2.61984655676,37.8,39.25,40.075
+P. pastoris,Chromosome test,Control,GC (%),62,41.4306451613,2.03337631762,40.1,41,43.175
+P. pastoris,Chromosome test,ORI,GC-ACS cores/kb,62,1.58064516129,1.23538521366,1,1,2
+P. pastoris,Chromosome test,Control,GC-ACS cores/kb,62,1.5,1.47936627992,0,1,2
+P. pastoris,Chromosome test,ORI,"Peak AT, 50 bp (%)",62,80,4.97864291207,76,80,84
+P. pastoris,Chromosome test,Control,"Peak AT, 50 bp (%)",62,74.7096774194,3.49419704782,72,74,76
+P. pastoris,External,ORI,GC (%),6,40.7,3.77412241455,39.35,40.85,42.05
+P. pastoris,External,Control,GC (%),253,40.8339920949,2.14713510489,39.2,41,42.3
+P. pastoris,External,ORI,GC-ACS cores/kb,6,1.66666666667,1.36626010213,1,1.5,2
+P. pastoris,External,Control,GC-ACS cores/kb,253,1.55731225296,1.28238829201,1,1,2
+P. pastoris,External,ORI,"Peak AT, 50 bp (%)",6,79,5.62138772902,76,76,82
+P. pastoris,External,Control,"Peak AT, 50 bp (%)",253,75.256916996,3.57476849914,72,74,78
+S. cerevisiae,Original test,ORI,GC (%),71,35.9464788732,3.76452732703,33.55,35.7,38.15
+S. cerevisiae,Original test,Control,GC (%),70,38.0857142857,2.87332992271,36.125,37.75,39.7
+S. cerevisiae,Original test,ORI,Best ACS match,71,10.3098591549,0.623161279188,10,10,11
+S. cerevisiae,Original test,Control,Best ACS match,70,9.71428571429,0.568314496084,9,10,10
+S. cerevisiae,Original test,ORI,Near ACS hits/kb,71,2.95774647887,2.19373536442,1,2,4
+S. cerevisiae,Original test,Control,Near ACS hits/kb,70,1.17142857143,1.17918454471,0,1,2
+S. cerevisiae,Chromosome test,ORI,GC (%),69,35.7637681159,3.57388283715,33.2,35.3,38.2
+S. cerevisiae,Chromosome test,Control,GC (%),70,37.2671428571,2.69727298832,35.3,37.25,39.1
+S. cerevisiae,Chromosome test,ORI,Best ACS match,69,10.3043478261,0.69248800852,10,10,11
+S. cerevisiae,Chromosome test,Control,Best ACS match,70,9.77142857143,0.542976994506,9,10,10
+S. cerevisiae,Chromosome test,ORI,Near ACS hits/kb,69,2.50724637681,1.79560892839,1,2,4
+S. cerevisiae,Chromosome test,Control,Near ACS hits/kb,70,1.31428571429,1.33560882435,0,1,2
+S. cerevisiae,External,ORI,GC (%),122,35.3614754098,2.95809428046,33.725,35.35,36.9
+S. cerevisiae,External,Control,GC (%),313,37.2945686901,2.66792484347,35.4,37,39.2
+S. cerevisiae,External,ORI,Best ACS match,122,10.1639344262,0.535679929996,10,10,10
+S. cerevisiae,External,Control,Best ACS match,313,9.76996805112,0.558838366157,9,10,10
+S. cerevisiae,External,ORI,Near ACS hits/kb,122,2.68032786885,1.78731246346,1,2,4
+S. cerevisiae,External,Control,Near ACS hits/kb,313,1.30031948882,1.23486992989,0,1,2
+C. glabrata,Original test,ORI,GC (%),53,35.0660377358,7.08060578124,30,33,39
+C. glabrata,Original test,Control,GC (%),53,37.2358490566,6.99216854058,33,35.5,38
+C. glabrata,Original test,ORI,Best ACS match,53,9.7358490566,1.0028985568,9,10,10
+C. glabrata,Original test,Control,Best ACS match,53,8.98113207547,0.796399736259,8,9,10
+C. glabrata,Original test,ORI,Near ACS hits/kb,53,5,4.49358517136,0,5,10
+C. glabrata,Original test,Control,Near ACS hits/kb,53,1.69811320755,2.93247667484,0,0,5
+C. glabrata,Original test,ORI,"Peak AT, 17 bp (%)",53,88.346281909,7.95001737114,88.2352941176,88.2352941176,94.1176470588
+C. glabrata,Original test,Control,"Peak AT, 17 bp (%)",53,85.12763596,9.55516975661,82.3529411765,88.2352941176,94.1176470588
+C. glabrata,Chromosome test,ORI,GC (%),53,35.3396226415,7.99625728851,29.5,32.5,38.5
+C. glabrata,Chromosome test,Control,GC (%),52,37.5576923077,5.80116101138,34.375,36.5,39.75
+C. glabrata,Chromosome test,ORI,Best ACS match,53,9.69811320755,1.03002811127,9,10,10
+C. glabrata,Chromosome test,Control,Best ACS match,52,8.96153846154,0.765981069278,8,9,9
+C. glabrata,Chromosome test,ORI,Near ACS hits/kb,53,4.62264150943,4.14277134618,0,5,5
+C. glabrata,Chromosome test,Control,Near ACS hits/kb,52,1.92307692308,4.44507285653,0,0,0
+C. glabrata,Chromosome test,ORI,"Peak AT, 17 bp (%)",53,87.1254162042,8.79002717968,82.3529411765,88.2352941176,94.1176470588
+C. glabrata,Chromosome test,Control,"Peak AT, 17 bp (%)",52,86.1990950226,7.53890471575,82.3529411765,85.2941176471,89.7058823529
+C. glabrata,External,ORI,GC (%),10,36.05,5.4896367012,32.5,35,36.375
+C. glabrata,External,Control,GC (%),221,35.1583710407,5.23947300159,31.5,34.5,38
+C. glabrata,External,ORI,Best ACS match,10,9.8,0.918936583473,9.25,10,10
+C. glabrata,External,Control,Best ACS match,221,9.09502262443,0.697412506363,9,9,10
+C. glabrata,External,ORI,Near ACS hits/kb,10,4.5,3.68932393686,1.25,5,5
+C. glabrata,External,Control,Near ACS hits/kb,221,1.65158371041,3.06903297303,0,0,5
+C. glabrata,External,ORI,"Peak AT, 17 bp (%)",10,88.8235294118,5.15055903395,88.2352941176,88.2352941176,92.6470588235
+C. glabrata,External,Control,"Peak AT, 17 bp (%)",221,87.6497205217,6.77469565509,82.3529411765,88.2352941176,94.1176470588
+S. pombe,Original test,ORI,GC (%),68,28.4724264706,3.65232531662,26.25,27.4375,29.5
+S. pombe,Original test,Control,GC (%),68,33.3529411765,3.17610754396,31.5,32.625,35.03125
+S. pombe,Original test,ORI,"Peak AT, 50 bp (%)",68,89.5294117647,4.24781098406,86,90,92
+S. pombe,Original test,Control,"Peak AT, 50 bp (%)",68,84.3529411765,5.04240142352,82,84,88
+S. pombe,Original test,ORI,AT-tract coverage (%),68,7.70955882353,2.57548730866,6,7.3125,9.375
+S. pombe,Original test,Control,AT-tract coverage (%),68,5.54779411765,2.26889140238,4,5.25,6.90625
+S. pombe,Chromosome test,ORI,GC (%),122,28.6280737705,3.51433983589,26.28125,27.625,30.34375
+S. pombe,Chromosome test,Control,GC (%),121,33.4018595041,3.08981048045,31.5,33,34.75
+S. pombe,Chromosome test,ORI,"Peak AT, 50 bp (%)",122,89.1475409836,4.48260574151,86,90,92
+S. pombe,Chromosome test,Control,"Peak AT, 50 bp (%)",121,84.479338843,4.79600384618,82,84,88
+S. pombe,Chromosome test,ORI,AT-tract coverage (%),122,7.57581967213,2.69447884845,5.75,8,9.375
+S. pombe,Chromosome test,Control,AT-tract coverage (%),121,5.6673553719,2.39125760797,4,5.625,6.875
+S. pombe,External,ORI,GC (%),36,35.4375,5.41908828652,32.6875,35.0625,39
+S. pombe,External,Control,GC (%),41,35.9298780488,4.28123164052,32.75,36.25,38.125
+S. pombe,External,ORI,"Peak AT, 50 bp (%)",36,82.5555555556,5.56747926775,78,82,86
+S. pombe,External,Control,"Peak AT, 50 bp (%)",41,80.4390243902,5.4499944059,76,80,84
+S. pombe,External,ORI,AT-tract coverage (%),36,5.45833333333,3.51539979437,2.9375,5.0625,7.125
+S. pombe,External,Control,AT-tract coverage (%),41,4.26524390244,2.83121483449,2.875,3.875,5.375
+K. lactis,Original test,ORI,GC (%),30,33.3083333333,3.26599732176,31.125,33.125,35.6875
+K. lactis,Original test,Control,GC (%),30,37.4083333333,2.65265265196,35.8125,37.375,38.75
+K. lactis,Chromosome test,ORI,GC (%),33,33.2121212121,3.28176853767,30.5,33.75,35.25
+K. lactis,Chromosome test,Control,GC (%),33,37.2575757576,2.18525317513,36,37,39
+K. lactis,Chromosome test,ORI,Best ACS matrix score,33,12.241122419,3.21926724644,11.237026716,12.9034875968,14.0775606036
+K. lactis,Chromosome test,Control,Best ACS matrix score,33,2.94601754056,2.58976066131,1.23101857792,3.31690040689,4.44128310845
+K. lactis,External,ORI,GC (%),3,34.8333333333,3.37577151675,33.125,34.75,36.5
+K. lactis,External,Control,GC (%),126,35.6587301587,2.72150751875,34.25,35.75,37
+K. lactis,External,ORI,Best ACS matrix score,3,12.1194556525,1.36425891238,11.3333414561,11.4186397025,12.5551618738
+K. lactis,External,Control,Best ACS matrix score,126,3.034657438,2.59945247964,1.48021751339,3.06086481895,4.91282429606

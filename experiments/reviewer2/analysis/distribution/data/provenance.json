@@ -1,0 +1,38 @@
+{
+  "experiments/method_comparison/data/split_manifest.csv": {
+    "rows": 2794,
+    "sha256": "2ee22c74529b56b2e264f9a5bea6b5dbb4479637c22a928191d84876a1b7630d"
+  },
+  "experiments/method_comparison/results/window_predictions.csv": {
+    "rows": 12615,
+    "sha256": "8606c0d4703b26e4d6a1c426ec17093cca382f2db623d6b1628692fa3e7aab59"
+  },
+  "experiments/origin_features/results/chromosome_test_scores.csv": {
+    "rows": 677,
+    "sha256": "69c633af8a3b648134bf9089dde277bbadbb5f22f10750768cc4edc463973ce9"
+  },
+  "experiments/origin_features/results/external_feature_scores.csv": {
+    "rows": 1131,
+    "sha256": "8b06e16eef8e12d4e6078f67711d7636647d2e77437902483a46a2fd01e74864"
+  },
+  "experiments/origin_features/results/original_head_scores.csv": {
+    "rows": 563,
+    "sha256": "137649dd5a8db5b25ad1064ddd7329a30fe2f9b5dc53b7d230b2df09d101b82a"
+  },
+  "predictions_five_species_no_internal_overlap.csv": {
+    "rows": 1131,
+    "sha256": "63135ac3c0932850183e74f09eaff9ee36a6b5b2ece97041b0a4573659c48fe9"
+  },
+  "results/chromosome_holdout/test_metrics.csv": {
+    "rows": 12,
+    "sha256": "8554dbba598dabb4f293f355cd76944ab290235cc1c58a39565e336f2c848d1a"
+  },
+  "results/chromosome_holdout/test_windows_scored.csv": {
+    "rows": 677,
+    "sha256": "706b549ff2a91f357b71605d0a69838eea142d5c1e83ddcb2013881e7c4372d7"
+  },
+  "results/external_validation/generalization_metrics_with_ci.csv": {
+    "rows": 5,
+    "sha256": "89a4e08d4f2d0c9403e827b4dbdbb47b63768f4d865529f5392cda3fa479856b"
+  }
+}

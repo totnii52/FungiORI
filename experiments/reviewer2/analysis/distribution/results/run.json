@@ -1,0 +1,20 @@
+{
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261216,
+  "bootstrap_unit": "Connected source/overlap block within class-composition stratum",
+  "software": {
+    "numpy": "2.3.5"
+  },
+  "inputs_sha256": {
+    "legacy_checks.csv": "b37c0e2e050e9dc66b53462ffa21b3e1539bcf0bd543f8d123a1c16702fabbf5",
+    "window_summary.csv": "49922edd62b4c7547a0364e1b4c22d20f4915491d745dfa63ab60977a5dbacfd"
+  },
+  "rows": {
+    "composition_by_class": 88,
+    "composition_shift": 58,
+    "class_contrasts": 15,
+    "ranking_summary": 15,
+    "top_ranked": 30,
+    "pr_curves": 2048
+  }
+}
