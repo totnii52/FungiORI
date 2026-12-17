@@ -1,0 +1,6 @@
+species,original_n,original_pos,original_neg,removed_n,removed_pos,removed_neg,retained_n,retained_pos,retained_neg,retained_pos_pct,retained_neg_pct
+P. pastoris,622,311,311,363,305,58,259,6,253,2.3166023166,97.6833976834
+S. cerevisiae,771,367,404,336,245,91,435,122,313,28.0459770115,71.9540229885
+C. glabrata,550,275,275,319,265,54,231,10,221,4.329004329,95.670995671
+S. pombe,96,48,48,19,12,7,77,36,41,46.7532467532,53.2467532468
+K. lactis,296,148,148,167,145,22,129,3,126,2.32558139535,97.6744186047

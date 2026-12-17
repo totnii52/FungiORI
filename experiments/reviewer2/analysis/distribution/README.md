@@ -8,6 +8,8 @@ Run from this directory with Python 3.10 or newer. Numerical analysis needs NumP
 
 ```sh
 python analyze.py
+python external_sensitivity.py
+python external_sensitivity.py --check
 python verify.py
 python plot.py --output figures
 ```
@@ -27,6 +29,13 @@ python analyze.py --data rebuilt_data --results rebuilt_results
 
 The preparation script verifies labels and sample order against the source files and checks that the published GC fraction for each external feature window matches the full-window fraction. Two nonidentical external controls share an identifier. Both are retained as distinct prediction rows. The script checks row order, class and GC before releasing anonymized scores.
 
+## External class counts and sensitivity (Tables S7 and S17c)
+
+`external_sensitivity.py` uses NumPy and scikit-learn. It checks the retained counts, positive fractions, ROC-AUC and average precision (AP) against [Table S7 metrics](../../../../results/external_validation/generalization_metrics_with_ci.csv). Run with `--check` to verify both CSVs below without writing files.
+
+- [External class counts](results/external_class_counts.csv) report positives and controls before filtering, removed and retained. [Original counts](../../../../results/external_validation/external_original_counts.csv) come from grouping the original external audit by source and label before filtering. The script subtracts retained counts from the corresponding original counts. Percentages use retained windows within each species. To check the aggregate input against a local audit, use `python external_sensitivity.py --check --audit /path/to/internal_overlap_audit_all_samples.csv`.
+- [Positive omission](results/positive_omission.csv) reports full-cohort scores and the minimum and maximum after omitting one retained positive window at a time. Each of the 177 evaluations starts from its species' full retained set, holding all controls, remaining positives and prediction scores fixed. No model is refitted. The ranges describe sensitivity to individual positives and are distinct from the bootstrap confidence intervals in S7. Removing one positive also changes prevalence, so the full-cohort AP can fall outside the omission range.
+
 ## Supplementary Table S14
 
 | Section | File in results | Contents |
@@ -45,6 +54,7 @@ S8a compares mean GC in the original and external cohorts. Filled symbols indica
 |---|---|---|
 | a | ranking_summary.csv | Numbers of positives and controls, both class percentages, ROC-AUC, AP, AP divided by prevalence and block counts |
 | b | top_ranked.csv | Requested percentage, minimum rank, selected windows, ORI hits, precision, recall and enrichment with 95% intervals |
+| c | positive_omission.csv | Full external scores and ranges after omitting one positive window at a time |
 | Plot data | pr_curves.csv | Precision and recall after each distinct score threshold |
 
 S10a shows the precision–recall curves and dashed within-cohort prevalence lines. Scores tied at a given threshold enter together. Average precision (AP) is the sum over thresholds of precision times the increase in recall. AP divided by prevalence compares this summary with a class-frequency reference. It does not estimate a hit rate at a specific cutoff.
