@@ -1,11 +1,3 @@
-# Draft manuscript availability statements
+# Data and code availability
 
-These are release-ready drafts. Replace the bracketed archival identifier only after a DOI-bearing record exists.
-
-## Data availability
-
-Experimentally supported fungal replication-origin coordinates analyzed in this study were obtained from DeOri 10.0 and OriDB. Reference-genome assemblies and the species mapping are documented in the repository. The processed minimum dataset required to reproduce the reported analyses, together with machine-readable provenance and checksums, will be deposited in a public archival repository before publication [DOI to be added]. Any redistribution conditions associated with third-party source databases will be stated in the archival record.
-
-## Code availability
-
-The custom code used for benchmark construction, model training, evaluation, and figure generation is available at https://github.com/totnii52/FungiORI. The repository includes the final model configuration, compact figure-source tables, final validation and test predictions, and release-integrity tests. The immutable manuscript-associated version and the final model checkpoint will be archived in a DOI-minting repository before publication [DOI to be added]. The checkpoint SHA-256 is `739b5c6b6373b0dcec3840b6e8101461eaf0e65a0189b0091b6102799228b5b6`.
+The internal ORI annotations came from DeOri 10.0. OriDB supplied confirmed origins for the external *S. cerevisiae* and *S. pombe* datasets. The [analysis snapshot](https://github.com/totnii52/FungiORI/tree/1791d6a3ae454e143802746c572469a547e00ce2) contains code, the final model configuration, split manifests, figure data and predictions. The current [source guide](data_availability.md) and [reproduction instructions](reproducibility.md) document reference versions, source downloads, preprocessing and sequence verification. The full sequence dataset and trained checkpoint are not distributed in the repository.

@@ -100,10 +100,9 @@ The [five-seed method comparison](experiments/method_comparison/README.md) inclu
 
 The [origin-label and sequence-feature analysis](experiments/origin_features/README.md) includes per-locus provenance checks, feature-model test scores, paired classifier predictions and the source tables for [Supplementary Figure S8](figures/S8) and Tables S12–S13. The [architecture validation results](results/figure_source_tables/architecture_validation_by_run.csv) provide the per-species pooling records and pooled joint-run metrics for the validation columns in Table S4.
 
-- ORI annotations were obtained from DeOri 10.0 and OriDB; reference genomes are identified in [the data availability document](docs/data_availability.md).
-- The checkpoint and full sequence-level reproducibility package should be deposited in a DOI-minting repository (for example, Zenodo) before journal publication. Do not cite a placeholder DOI.
-- Citation metadata are provided in [`CITATION.cff`](CITATION.cff).
-- Paste-ready manuscript wording is provided in [`docs/manuscript_availability_statements.md`](docs/manuscript_availability_statements.md).
+- See [third-party downloads and versions](docs/data_availability.md) for the five DeOri collections, genome FASTAs, external studies, OriDB exports, encoder and comparator files.
+- Use the [manifest verification instructions](docs/reproducibility.md#verify-the-archived-partitions) to check all 2,794 internal sequences against the public references.
+- The [availability statement](docs/manuscript_availability_statements.md) identifies the analysis snapshot and the material excluded from Git. Citation metadata are in [CITATION.cff](CITATION.cff).
 
 ## License
 
