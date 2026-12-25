@@ -1,4 +1,4 @@
-"""Render each Figure S8 panel independently from the archived estimates."""
+"""Render Figure S7e and S7f independently from the archived estimates."""
 import argparse
 from pathlib import Path
 import matplotlib
@@ -18,8 +18,8 @@ def main():
     species = ["P. pastoris", "S. cerevisiae", "C. glabrata", "S. pombe", "K. lactis"]
     plt.rcParams.update({"font.family":"Arial", "font.size":10, "pdf.fonttype":42})
     for panel, frame, cols, label in [
-        ("S8a", features, ["auc","ci_low","ci_high"], "Δ ROC-AUC (GC + features minus GC)"),
-        ("S8b", heads, ["delta_auc","delta_auc_low","delta_auc_high"], "Δ ROC-AUC (species-specific minus shared head)")]:
+        ("S7e", features, ["auc","ci_low","ci_high"], "Δ ROC-AUC (GC + features minus GC)"),
+        ("S7f", heads, ["delta_auc","delta_auc_low","delta_auc_high"], "Δ ROC-AUC (species-specific minus shared head)")]:
         ordered = frame.set_index("species").loc[[f"GR0007000{i}" for i in range(1,6)]]
         v, low, high = ordered[cols].to_numpy().T
         fig, ax = plt.subplots(figsize=(5.6,3.15), layout="constrained")

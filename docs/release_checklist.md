@@ -2,9 +2,9 @@
 
 - [x] Curate canonical training and analysis code.
 - [x] Remove the stale final-window configuration from the release.
-- [x] Remove the hard-coded result fallback from the Figure 3 head-ablation plot.
+- [x] Remove the hard-coded result fallback from the Figure S2 head-ablation plot.
 - [x] Replace workstation/server defaults with repository-relative paths or environment variables.
-- [x] Commit compact source tables and the corrected Figure 4C-D panels.
+- [x] Commit compact source tables and the corrected Figure S4c–d panels.
 - [x] Add environment, citation metadata, tests, and a figure-code map.
 - [ ] Select an OSI-approved software license with all copyright holders.
 - [ ] Confirm redistribution terms for DeOri/OriDB-derived records and reference genomes.
@@ -13,4 +13,4 @@
 - [ ] Create an immutable GitHub release matching the archived DOI version.
 - [ ] Report exact assembly accession, strain, taxonomic synonym, and download date for every species.
 - [ ] Add complete external-validation Methods to the manuscript.
-- [ ] Run 3-5 independent seeds for the final model and key baseline, or state the single-run limitation explicitly.
+- [x] Compare six models on five matched seeds and retain the single-run qualifiers for the chromosome refit and original component comparisons.

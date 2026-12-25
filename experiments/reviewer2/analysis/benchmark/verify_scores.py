@@ -22,6 +22,14 @@ def main(folder):
         rng=np.random.default_rng(SEED+NAMES.index(row.species)+1)
         mul=rng.multinomial(row.loci,[1/row.loci]*row.loci,size=N_BOOT)
         wt=np.vstack((np.ones(row.loci),mul))[:,z.cluster.values-1]
+        if row.species == 'P. pastoris' and row.comparison == 'Dao 300-bp sensitivity':
+            span = np.ptp(z.svm_margin.values)
+            rounded = np.round(z.svm_margin.values, 12)
+            assert len(z) == 124 and 0 < span < 2e-15 and np.unique(rounded).size == 1
+            rounded_auc = metrics(z.label.values, rounded, wt)[0][0]
+            assert np.isclose(rounded_auc, 0.5)
+            print(f"Precision warning: P. pastoris, 300-bp Dao sensitivity, "
+                  f"margin span {span:.3g}, ROC-AUC at 12 decimals {rounded_auc:.3f}.")
         f=metrics(z.label.values,z.fungiori_prob.values,wt)
         b=metrics(z.label.values,z.svm_margin.values,wt)
         for name,full,base in zip(['auc','ap'],f,b):

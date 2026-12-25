@@ -1,4 +1,4 @@
-"""Generate each S7 panel in its own directory from the released CSVs."""
+"""Generate panels S7a–d in its own directory from the released CSVs."""
 import argparse
 from pathlib import Path
 import matplotlib
@@ -44,12 +44,12 @@ def plot(results,out):
         save(fig,out,panel)
     fig,ax=plt.subplots(figsize=(5.4,2.6))
     ax.axvline(0,color="#989898",ls="--",lw=1)
-    for j,stem in enumerate(("public_SC","paper_SC","paper_SP")):
+    for j,stem in enumerate(("paper_SC","paper_SP")):
         g=pd.read_csv(results/"external"/(stem+"_comparison.csv"))
         r=g.query("model=='FungiORI_minus_yORIpred' and metric=='roc_auc'").iloc[0]
         ax.errorbar(r.estimate,j,xerr=[[r.estimate-r.ci_low],[r.ci_high-r.estimate]],fmt="o",color=COLORS[0],capsize=4)
-    ax.set_yticks(range(3),["Published • S. cerevisiae","Study • S. cerevisiae","Study • S. pombe"])
-    ax.invert_yaxis(); ax.set_ylim(2.4,-.4)
+    ax.set_yticks(range(2),["S. cerevisiae","S. pombe"],fontstyle="italic")
+    ax.set_ylim(1.45,-.45)
     ax.set_xlabel("ROC-AUC difference (FungiORI minus yORIpred)\nPaired 95% bootstrap interval")
     save(fig,out,"S7d")
 

@@ -52,17 +52,24 @@ def sheet(title, sections):
 
 def build(template,results,out):
     ext=results/"external"
-    cohorts=("public_SC","paper_SC","paper_SP")
+    cohorts=("paper_SC","paper_SP")
     comparison=[{"cohort":s,**r} for s in cohorts for r in read(ext/(s+"_comparison.csv"))]
     screen=[]
-    for file,cohort in [("public_SC_locus_audit.csv","public_SC"),("paper_external_locus_audit.csv","paper")]:
-        groups={}
-        for r in read(ext/file):
-            k=(r.get("code",cohort),r["label"])
-            groups.setdefault(k,[]).append(int(r["eligible"]))
-        for (code,label),v in groups.items():
-            screen.append(dict(cohort=code if cohort=="public_SC" else "paper_"+code,
-                               label=label,screened=len(v),retained=sum(v)))
+    groups={}
+    for r in read(ext/"paper_external_locus_audit.csv"):
+        groups.setdefault((r["code"], r["label"]), []).append(int(r["eligible"]))
+    for (code,label),values in sorted(groups.items()):
+        screen.append(dict(cohort="paper_"+code, label=label, screened=len(values),
+                           stage="full eligibility", retained=sum(values)))
+    # For PP and KL, screening stopped after all positives failed.
+    groups={}
+    for r in read(ext/"paper_external_50bp_screen.csv"):
+        code={"GR00070001":"PP","GR00070005":"KL"}.get(r["species"])
+        if code:
+            groups.setdefault((code,r["label"]),[]).append(1-int(r["exact_50bp"]))
+    for (code,label),values in sorted(groups.items()):
+        screen.append(dict(cohort="paper_"+code, label=label, screened=len(values),
+                           stage="50-bp screen only", retained=sum(values)))
     overlaps=[]
     groups={}
     for r in read(ext/"test_window_overlap.csv"):
@@ -76,8 +83,8 @@ def build(template,results,out):
         ("S10c. Mean and sample SD of paired differences","n_auc_up_recall_down counts seeds meeting both conditions. All five seeds used the same partitions.",read(results/"paired_summary.csv")),
         ("S10d. Checkpoint and threshold selection","The epoch maximized pooled validation ROC-AUC. The threshold maximized validation MCC.",read(results/"validation_selection.csv"))
     ])),("S11",sheet("Table S11. Paired external comparison with yORIpred",[
-        ("S11a. Paired scores and uncertainty","public_SC is the published S. cerevisiae cohort. paper_SC and paper_SP are the study cohorts. Intervals use 2,000 paired locus bootstrap draws.",comparison),
-        ("S11b. External eligibility by cohort and class","1 = positive. Samples had to pass sequence and coordinate checks against both supervised data sources.",screen),
+        ("S11a. Paired scores and uncertainty","Study cohorts only. Intervals use 2,000 paired locus bootstrap draws. The published cohort is separate in S16e.",comparison),
+        ("S11b. External eligibility by cohort and class","1 = positive. For PP and KL, retained means passed the first screen only. No positives passed.",screen),
         ("S11c. Sequence sharing in the original internal test set","Exact segment of at least 50 bp on either strand. Fully contained means one sequence occurs in full in the other.",overlaps)
     ]))]
     if template.resolve()==out.resolve():raise ValueError("Choose a new workbook path")

@@ -50,3 +50,13 @@ python verify_scores.py rerun
 For the last two table sections, obtain the official training archive (file named `traning set.rar`) and offline release (`iORIEuk_OffLine.rar`) from the [iORI-Euk download page](http://lin-group.cn/server/iORI-Euk/download.html). The audit validates the exact SHA-256 digests recorded in public_checks.py and reads only named text entries with a locally installed UnRAR. Public archives are unnecessary to fit or evaluate the adaptation.
 
 The [ORI-Explorer source release](https://github.com/Z-Abbas/ORI-Explorer/tree/b582d34497f8f75774ff0461fe058779da0f4bfb) provides nine named training and independent data files per split, without corresponding yeast datasets. The [PLANNER source release](https://github.com/ABILiLab/PLANNER/tree/893250b7f7d8158b0b75c0f8b267e0d103c033e2) provides fine-tuning and ensemble code but did not establish a traceable matched yeast training set in the materials reviewed. We report no performance estimates for either tool. This is not a claim that a future retraining comparison is impossible.
+
+## Numerical precision and separate external comparisons
+
+In S16a the *P. pastoris* 300-bp Dao sensitivity fit returned nearly constant decision scores across 124 windows (range about 1.32 × 10⁻¹⁵). The archived full-precision ranks give ROC-AUC 0.552 and AP 0.555. Rounding scores to 12 decimal places ties all predictions and gives ROC-AUC 0.500. The rankings and paired differences for this row are sensitive to floating-point precision. The matched 1,000-bp adaptation and the composition SVM are separate fits. The verifier reads round-trip precision and checks the tie diagnostic.
+
+[Table S16d](results/S16d.csv) contains the two study subsets. [Table S16e](results/S16e.csv) gives the published *S. cerevisiae* benchmark, including the negative paired difference favoring yORIpred. The cohorts share 25 windows and are reported separately. To regenerate these two CSVs alone from this directory without downloading the training archives:
+
+```bash
+python -c "from pathlib import Path; from argparse import Namespace; from public_checks import previous; previous(Namespace(yori=Path('../../../method_comparison/results/external'), out=Path('results')))"
+```

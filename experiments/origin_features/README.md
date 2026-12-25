@@ -1,6 +1,6 @@
 # Origin labels, sequence features and species-specific classifiers
 
-Supplementary Figure S8a compares a species-specific logistic regression on whole-window GC with one using GC and prespecified origin-associated sequence features. Both are evaluated on held-out chromosomes. Figure S8b compares the archived species-specific and shared residual heads on the original stratified test set (seed 42). Points give paired ROC-AUC differences and bars give 95% intervals from 2,000 source-locus bootstrap draws. Positive differences favor the feature-augmented model or the species-specific head, respectively.
+Supplementary Figure S7e compares a species-specific logistic regression on whole-window GC with one using GC and prespecified origin-associated sequence features. Both are evaluated on held-out chromosomes. Figure S7f compares the archived species-specific and shared residual heads on the original stratified test set (seed 42). Points give paired ROC-AUC differences and bars give 95% intervals from 2,000 source-locus bootstrap draws. Positive differences favor the feature-augmented model or the species-specific head, respectively.
 
 Table S12 records collection-level assay provenance, retained external evidence, duplicate checks and neighborhood-control overlaps. Table S13 reports feature definitions, chromosome and external results, sensitivity analyses, and the association of feature strength with head performance. A positive Brier gain means the species-specific head reduced squared probability error. High/low groups use the species validation median. The high-minus-low contrast weights the two labels equally. Blank intervals identify descriptive or insufficiently populated groups.
 
@@ -8,7 +8,7 @@ Table S12 records collection-level assay provenance, retained external evidence,
 
 The public results directory includes label audits, per-window feature and probability scores, and the summary estimates. The two panels can be regenerated without external inputs:
 
-    python plot_s8.py results ../../figures/S8
+    python plot_s8.py results ../../figures/S7
 
 The machine-readable sections of S12 and S13 can also be generated from these outputs:
 

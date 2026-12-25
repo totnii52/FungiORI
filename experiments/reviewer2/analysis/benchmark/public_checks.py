@@ -58,10 +58,12 @@ def previous(args):
             block=a[a.metric==metric].set_index('model')
             f=block.loc['FungiORI'];b=block.loc['yORIpred'];diff=block.loc['FungiORI_minus_yORIpred']
             assert abs(diff.estimate-(f.estimate-b.estimate))<1e-10
-            rows.append(dict(source='S11a',cohort=name,metric=metric,positive=int(f.positives),
+            rows.append(dict(source='public_SC' if code=='public_SC' else 'S11a',cohort=name,metric=metric,positive=int(f.positives),
                      controls=int(f.n-f.positives),loci=int(f.loci),fungiori=f.estimate,yORIpred=b.estimate,
                      difference=diff.estimate,low=diff.ci_low,high=diff.ci_high))
-    pd.DataFrame(rows).to_csv(args.out/'S16d.csv',index=False)
+    frame = pd.DataFrame(rows)
+    for tag, source in [('S16d','S11a'), ('S16e','public_SC')]:
+        frame.loc[frame.source == source].to_csv(args.out/(tag+'.csv'), index=False, lineterminator='\n')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

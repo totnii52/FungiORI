@@ -15,7 +15,7 @@ The script recalculates species thresholds on the validation set and applies the
 
 ## 2. Figure-source tables
 
-Compact upstream tables are under `results/figure_source_tables`. Two manuscript panels can be regenerated directly:
+Compact upstream tables are under `results/figure_source_tables`. The following scripts render the pooling and head comparison source panels:
 
 ```bash
 python scripts/plot_model1_pooling_metric_portrait.py
@@ -23,6 +23,30 @@ python scripts/plot_joint_species_head_clear.py
 ```
 
 These release versions fail when their required CSV is absent; they do not substitute hard-coded values.
+
+### Supplementary Figure S1c
+
+From the repository root, install the plotting requirements and run:
+
+```bash
+python -m pip install -r requirements-plot.txt
+python scripts/plot_model0_custom_window_auc_lines.py --output_dir figures/reproduced/S1c
+python -m unittest discover -s tests -v
+```
+
+The [run records](../results/figure_source_tables/window_scan/model0_window_scan_all_runs.csv) contain one seed (2026) per candidate. The [summary](../results/figure_source_tables/window_scan/model0_window_scan_summary_by_window.csv) contains 9, 9, 8, 12 and 6 rows in species order. Blank SD fields represent single observations. The historical JSON paths identify the source runs and are unnecessary for plotting. The script checks the candidate grid, uses the lengths in [final_model.yaml](../configs/final_model.yaml), and marks their validation scores. It writes `input_lengths_used.csv`, per-species PNG/PDF files and the combined `All_species_AUC_window_scan_overview` panel. The source data reproduce the curves and markers. Fonts and spacing may differ from the assembled manuscript.
+
+Only *K. lactis* used a length with the maximum validation ROC-AUC. The original rationale cannot be inferred from scores alone. See [curation notes](curation_notes.md) for the historical script.
+
+### Figures S7d–f and Table S16
+
+```bash
+python experiments/method_comparison/scripts/plot_comparisons.py experiments/method_comparison/results figures/reproduced/S7
+python experiments/origin_features/plot_s8.py experiments/origin_features/results figures/reproduced/S7
+python experiments/reviewer2/analysis/benchmark/verify_scores.py experiments/reviewer2/analysis/benchmark/results
+```
+
+The study subsets appear in S7d and S16d. S16e presents the published benchmark separately. See [paired scores](../experiments/method_comparison/README.md) and the [numerical precision check](../experiments/reviewer2/analysis/benchmark/README.md).
 
 ## 3. Reconstructing the benchmark
 
